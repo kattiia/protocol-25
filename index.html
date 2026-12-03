@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PROTOCOL 25.0 | Secure Access</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script
+    src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"
+    defer>
+</script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-title">PROTOCOL 25.0</div>
+            <div class="brand-subtitle">
+                RESTRICTED INFORMATION SYSTEM
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <!-- Основная область -->
+    <main class="main">
+
+        <!-- Экран авторизации -->
+        <section id="auth-screen" class="auth-screen">
+
+            <div class="auth-card">
+
+                <div class="module-label">
+                    SECURITY MODULE / 003
+                </div>
+
+                <div class="classification">
+                    CLASSIFIED
+                </div>
+
+                <h1>Защищённый доступ</h1>
+
+                <p class="description">
+                    Для продолжения необходимо подтвердить
+                    идентификаторы доступа.
+                </p>
+
+                <form id="auth-form">
+
+                    <div class="form-group">
+                        <label for="code-word">
+                            01 / КОДОВОЕ СЛОВО
+                        </label>
+
+                        <input
+                            type="text"
+                            id="code-word"
+                            placeholder="Введите кодовое слово"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            02 / ПАРОЛЬ
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Введите 5 цифр"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}"
+                            maxlength="5"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <div id="auth-error"
+                         class="error-message"
+                         role="alert"
+                         hidden>
+                        ACCESS DENIED / Неверные данные авторизации.
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        <span>ПОДТВЕРДИТЬ ДОСТУП</span>
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="card-footer">
+                    ENCRYPTED ACCESS / P25-SEC-0003
+                </div>
+
+            </div>
+
+        </section>
+
+        
+<!-- Модуль восстановления сигнала -->
+<section id="audio-screen" class="audio-screen" hidden>
+
+    <div class="module-label">
+        MODULE 004 / SIGNAL RECOVERY
+    </div>
+
+    <div class="access-granted">
+        ● ACCESS GRANTED
+    </div>
+
+    <h1>Восстановление сигнала</h1>
+
+    <p class="description">
+        Обнаружена повреждённая аудиозапись.
+        Для восстановления исходного сообщения
+        необходимо скорректировать параметры сигнала.
+    </p>
+
+    <!-- Аудиоплеер -->
+    <div class="audio-card">
+
+        <div class="audio-file-header">
+
+            <div class="audio-file-icon">WAV</div>
+
+            <div>
+                <div class="audio-file-name">
+                    TRANSMISSION_025.wav
+                </div>
+
+                <div class="audio-file-status">
+                    STATUS: CORRUPTED
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Визуализация аудиосигнала -->
+        <canvas id="waveform" class="waveform"></canvas>
+
+        <!-- Прогресс воспроизведения -->
+        <input
+            type="range"
+            id="audio-progress"
+            class="audio-progress"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Позиция воспроизведения"
+        >
+
+        <div class="audio-time">
+            <span id="current-time">00:00</span>
+            <span id="total-time">--:--</span>
+        </div>
+
+        <!-- Управление воспроизведением -->
+        <div class="playback-controls">
+
+            <button id="restart-button"
+                    class="control-button"
+                    aria-label="С начала">
+                |◀
+            </button>
+
+            <button id="play-button"
+                    class="play-button"
+                    aria-label="Воспроизвести">
+                ▶
+            </button>
+
+            <button id="stop-button"
+                    class="control-button"
+                    aria-label="Остановить">
+                ■
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Заголовок параметров -->
+    <div class="parameters-header">
+        <span>SIGNAL PARAMETERS</span>
+        <span>07 PARAMETERS</span>
+    </div>
+
+    <!-- Панель параметров -->
+    <div class="parameters-card">
+
+        <!-- 01. Скорость -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <label for="speed">
+                    01 / Скорость воспроизведения
+                </label>
+
+                <span id="speed-value"
+                      class="parameter-value">
+                    1.00×
+                </span>
+            </div>
+
+            <input
+                type="range"
+                id="speed"
+                min="0.25"
+                max="3"
+                step="0.25"
+                value="1"
+            >
+
+            <div class="range-labels">
+                <span>0.25×</span>
+                <span>3.00×</span>
+            </div>
+
+        </div>
+
+        <!-- 02. Высота тона -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <label for="pitch">
+                    02 / Высота тона
+                </label>
+
+                <span id="pitch-value"
+                      class="parameter-value">
+                    0 st
+                </span>
+            </div>
+
+            <input
+                type="range"
+                id="pitch"
+                min="-12"
+                max="12"
+                step="1"
+                value="0"
+            >
+
+            <div class="range-labels">
+                <span>-12 st</span>
+                <span>+12 st</span>
+            </div>
+
+        </div>
+
+        <!-- 03. Направление -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <span>03 / Направление воспроизведения</span>
+            </div>
+
+            <div class="segmented-control"
+                 id="direction-control">
+
+                <button class="segment active"
+                        data-value="forward"
+                        aria-pressed="true">
+                    FORWARD
+                </button>
+
+                <button class="segment"
+                        data-value="reverse"
+                        aria-pressed="false">
+                    REVERSE
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- 04. Аудиоканал -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <span>04 / Аудиоканал</span>
+            </div>
+
+            <div class="segmented-control"
+                 id="channel-control">
+
+                <button class="segment"
+                        data-value="left"
+                        aria-pressed="false">
+                    L
+                </button>
+
+                <button class="segment active"
+                        data-value="both"
+                        aria-pressed="true">
+                    L + R
+                </button>
+
+                <button class="segment"
+                        data-value="right"
+                        aria-pressed="false">
+                    R
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- 05. Частотный фильтр -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <label for="frequency-filter">
+                    05 / Частотный фильтр
+                </label>
+            </div>
+
+            <select id="frequency-filter">
+
+                <option value="none">
+                    NONE / Без фильтра
+                </option>
+
+                <option value="low">
+                    LOW / Низкие частоты
+                </option>
+
+                <option value="mid">
+                    MID / Средние частоты
+                </option>
+
+                <option value="high">
+                    HIGH / Высокие частоты
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- 06. Шумоподавление -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <label for="noise">
+                    06 / Шумоподавление
+                </label>
+
+                <span id="noise-value"
+                      class="parameter-value">
+                    0%
+                </span>
+            </div>
+
+            <input
+                type="range"
+                id="noise"
+                min="0"
+                max="100"
+                step="5"
+                value="0"
+            >
+
+            <div class="range-labels">
+                <span>0%</span>
+                <span>100%</span>
+            </div>
+
+        </div>
+
+        <!-- 07. Усиление -->
+        <div class="parameter">
+
+            <div class="parameter-header">
+                <label for="gain">
+                    07 / Усиление сигнала
+                </label>
+
+                <span id="gain-value"
+                      class="parameter-value">
+                    0 dB
+                </span>
+            </div>
+
+            <input
+                type="range"
+                id="gain"
+                min="-20"
+                max="20"
+                step="1"
+                value="0"
+            >
+
+            <div class="range-labels">
+                <span>-20 dB</span>
+                <span>+20 dB</span>
+            </div>
+
+        </div>
+
+        <!-- Сброс параметров -->
+        <button id="reset-button"
+                class="reset-button">
+            RESET / СБРОСИТЬ ПАРАМЕТРЫ
+        </button>
+
+    </div>
+
+    <div class="audio-module-footer">
+        P25-AUD-0004 / SIGNAL PROCESSING TERMINAL
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <span>P25 / CLASSIFIED</span>
+        <span>SECURE TERMINAL</span>
+    </footer>
+
+</body>
+</html>
